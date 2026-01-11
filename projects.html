@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+       
+        /* --- Animation Keyframes --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            
+        }
+         @keyframes lineExpand {
+            from {
+                width: 0;
+            }
+            to {
+                width: 80px;
+            }
+        }
+
+        /* --- Projects Section --- */
+        #projects { padding: 7rem 0; }
+        
+        .section-title { 
+            text-align: center; 
+            margin-bottom: 3rem; 
+            font-size: 2rem; 
+            color: #333; 
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #16A085;
+            border-radius: 2px;
+            animation: lineExpand 1s ease-out 0.5s both;
+        }
+
+        .projects-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 2.5rem; 
+            margin-top: 3rem;
+        }
+
+        /* Project Card Design */
+        .project-card {
+            position: relative;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.7s ease backwards;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 250px;
+            background-color: #ddd; /* Image ki jagah placeholder */
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        /* Project Info Overlay */
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(148, 133, 85, 0.9); /* Theme Color with transparency */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            opacity: 0; /* Shuru mein chupa hoga */
+            transition: opacity 0.4s ease;
+        }
+
+        /* Hover Effects */
+        .project-card:hover .project-img {
+            transform: scale(1.04); /* Image zoom hogi */
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1; /* Overlay nazar aayega */
+        }
+
+        .project-overlay h3 { margin-bottom: 10px; font-size: 1.5rem; }
+        .project-overlay p { font-size: 0.9rem; margin-bottom: 20px; }
+        
+        .btn-view {
+            padding: 8px 20px;
+            background: white;
+            color: #16A085;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .btn-view:hover { background: #333; color: white; }
+
+        /* Staggered Delay */
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+        .project-card:nth-child(6) { animation-delay: 0.6s; }
+
+       
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">Portfolio.</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="projects" class="container">
+        <h2 class="section-title">My Projects</h2>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img" style="background-image: url(1.PNG);"></div>
+                <div class="project-overlay">
+                    <h3>Products Inventory</h3>
+                    <p>A full-featured Inevtory store with backend.</p>
+                    <a href="#" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img" style="background-image: url(fitpic.jpg);"></div>
+                <div class="project-overlay">
+                    <h3>Fitness Tracker App</h3>
+                    <p>Track your daily steps and calorie burn with ease.</p>
+                    <a href="#" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img" style="background-image: url(porfoliopic.PNG);"></div>
+                <div class="project-overlay">
+                    <h3>Portfolio Website</h3>
+                    <p>Modern and responsive personal portfolio for designers.</p>
+                    <a href="#" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img" style="background-image: url(foog.webp);"></div>
+                <div class="project-overlay">
+                    <h3>Food Delivery UI</h3>
+                    <p>Clean and interactive UI/UX design for a food app.</p>
+                    <a href="#" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img" style="background-image: url(blog.webp);"></div>
+                <div class="project-overlay">
+                    <h3>Blog Platform</h3>
+                    <p>A minimal blogging site with dark mode support.</p>
+                    <a href="#" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img" style="background-image: url(task.webp);"></div>
+                <div class="project-overlay">
+                    <h3>Task Management</h3>
+                    <p>Efficiently manage your daily tasks and deadlines.</p>
+                    <a href="#" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Salman. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-square-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
